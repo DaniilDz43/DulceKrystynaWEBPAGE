@@ -9,7 +9,7 @@
   <meta property="og:type" content="website">
   <meta property="og:title" content="Dulce Krystyna · Tartas por encargo">
   <meta property="og:description" content="Tartas creativas, naturales y artesanales en el Ensanche de Vallecas, Madrid. Encarga por WhatsApp.">
-  <meta property="og:image" content="img/DSC_0005.jpg">
+  <meta property="og:image" content="img/DSC_0005.JPG">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -343,47 +343,46 @@ blockquote{margin:1rem 0;font-family:var(--serif);font-size:1.6rem;line-height:1
 
 <script>
 // =========================================================================
-// 1. LISTA DE VARIABLES DE FOTOS (Cambia aquí las rutas cuando quieras)
+// 1. LISTA DE VARIABLES DE FOTOS (Todas usan PLACEHOLDER por defecto)
 // =========================================================================
-const CARPETA_FOTOS = "img/"; // Carpeta donde guardas las imágenes
+const CARPETA_FOTOS = ""; // Déjalo en "img/" si las metes en una carpeta img/, o "" si están junto a index.html
+const PLACEHOLDER = "DSC_0005.JPG"; // Cambia este nombre si quieres usar otra foto como placeholder general
 
 const FOTOS = {
-  logo:              "",             // Ej: "logo.jpg" (si lo dejas vacío sale "DK")
-  fotoportada:       "DSC_0005.jpg",
-  fotocumpleanos:    "DSC_0080.jpg",
-  fotoinfantiles:    "CSC_0161.jpg",
-  fotobodas:         "DSC_0118.jpg",
-  fotocomunion:      "DSC_0127.jpg",
-  fotopersonalizada: "DSC_0059.jpg",
-  fotorectangulares: "",
-  fotocheesecake:    "",
-  fotonapoleon:      "",
-  fotomiel:          "",
-  fotomesadulce:     "",
-  fotogalletas:      "",
-  fotocupcakes:      "",
-  fotobento:         "",
-  fotominipostres:   "",
-  fotokrystyna:      "",
-  fotofachada:       ""
+  logo:              PLACEHOLDER,
+  fotoportada:       PLACEHOLDER,
+  fotocumpleanos:    PLACEHOLDER,
+  fotoinfantiles:    PLACEHOLDER,
+  fotobodas:         PLACEHOLDER,
+  fotocomunion:      PLACEHOLDER,
+  fotopersonalizada: PLACEHOLDER,
+  fotorectangulares: PLACEHOLDER,
+  fotocheesecake:    PLACEHOLDER,
+  fotonapoleon:      PLACEHOLDER,
+  fotomiel:          PLACEHOLDER,
+  fotomesadulce:     PLACEHOLDER,
+  fotogalletas:      PLACEHOLDER,
+  fotocupcakes:      PLACEHOLDER,
+  fotobento:         PLACEHOLDER,
+  fotominipostres:   PLACEHOLDER,
+  fotokrystyna:      PLACEHOLDER,
+  fotofachada:       PLACEHOLDER
 };
 
 // =========================================================================
-// 2. FOTOS DE LA GALERÍA (Añade todas las líneas que quieras aquí)
+// 2. FOTOS DE LA GALERÍA (Cambia "archivo" por el nombre de cada foto)
 // =========================================================================
 const FOTOS_GALERIA = [
-  { archivo: "DSC_0013.jpg", titulo: "Primer cumpleaños con conejita modelada" },
-  { archivo: "DSC_0049.jpg", titulo: "Patrulla Canina para el 3º cumple de Lucas" },
-  { archivo: "DSC_0129.jpg", titulo: "Colas de sirena y corales para Arianna" },
-  { archivo: "DSC_0005.jpg", titulo: "Cascada de flores blancas en tres pisos" },
-  { archivo: "DSC_0059.jpg", titulo: "Diseño personalizado a medida" },
-  { archivo: "CSC_0161.jpg", titulo: "Unicornio con flores en tonos pastel" }
-  // Para meter más fotos, añade líneas iguales aquí arriba, por ejemplo:
-  // ,{ archivo: "DSC_0200.jpg", titulo: "Tarta de chocolate" }
+  { archivo: PLACEHOLDER, titulo: "Trabajo de Dulce Krystyna 1" },
+  { archivo: PLACEHOLDER, titulo: "Trabajo de Dulce Krystyna 2" },
+  { archivo: PLACEHOLDER, titulo: "Trabajo de Dulce Krystyna 3" },
+  { archivo: PLACEHOLDER, titulo: "Trabajo de Dulce Krystyna 4" },
+  { archivo: PLACEHOLDER, titulo: "Trabajo de Dulce Krystyna 5" },
+  { archivo: PLACEHOLDER, titulo: "Trabajo de Dulce Krystyna 6" }
 ];
 
 // =========================================================================
-// CÓDIGO AUTOMÁTICO DE LA WEB (No hace falta tocar nada de aquí para abajo)
+// CÓDIGO AUTOMÁTICO DE LA WEB
 // =========================================================================
 document.getElementById('year').textContent = new Date().getFullYear();
 
@@ -396,7 +395,6 @@ function ocultarCaja(box) {
   if (parentSection) parentSection.classList.add('no-photo');
 }
 
-// Carga las fotos asignadas en el objeto FOTOS
 document.querySelectorAll('[data-foto]').forEach(function (box) {
   var clave = box.getAttribute('data-foto');
   var archivo = FOTOS[clave];
@@ -420,7 +418,6 @@ document.querySelectorAll('[data-foto]').forEach(function (box) {
   probe.src = src;
 });
 
-// Genera la galería automáticamente desde FOTOS_GALERIA
 var galeriaGrid = document.getElementById('galeriaGrid');
 FOTOS_GALERIA.forEach(function (item) {
   if (!item.archivo) return;
@@ -442,7 +439,6 @@ FOTOS_GALERIA.forEach(function (item) {
   galeriaGrid.appendChild(fig);
 });
 
-// Formulario WhatsApp
 var WHATSAPP = '34610645701';
 document.getElementById('orderForm').addEventListener('submit', function (e) {
   e.preventDefault();
